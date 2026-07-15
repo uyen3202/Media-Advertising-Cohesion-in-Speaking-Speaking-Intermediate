@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listening Cloze Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .student-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .student-info input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        .audio-container {
+            background: #eaf2f8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 5px solid #3498db;
+        }
+        .dialogue {
+            margin-bottom: 30px;
+        }
+        .dialogue-title {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            color: #e67e22;
+        }
+        .speaker {
+            font-weight: bold;
+            color: #16a085;
+        }
+        .cloze-input {
+            border: none;
+            border-bottom: 2px solid #34495e;
+            background: #f9f9f9;
+            padding: 2px 5px;
+            font-size: 16px;
+            width: 150px;
+            text-align: center;
+            color: #c0392b;
+            font-weight: bold;
+            outline: none;
+        }
+        .cloze-input:focus {
+            border-bottom-color: #e74c3c;
+            background: #fff;
+        }
+        .correct {
+            border-bottom-color: #27ae60 !important;
+            color: #27ae60 !important;
+        }
+        .incorrect {
+            border-bottom-color: #e74c3c !important;
+            color: #e74c3c !important;
+        }
+        .feedback {
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        .feedback.correct-icon {
+            color: #27ae60;
+        }
+        .feedback.incorrect-icon {
+            color: #e74c3c;
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #27ae60;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 30px;
+        }
+        .submit-btn:hover {
+            background-color: #2ecc71;
+        }
+        #result-box {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #d4efdf;
+            border: 1px solid #27ae60;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .share-link {
+            display: block;
+            margin-top: 10px;
+            padding: 10px;
+            background: #fff;
+            border: 1px solid #ccc;
+            word-break: break-all;
+            font-family: monospace;
+        }
+        .loading {
+            text-align: center;
+            font-size: 18px;
+            color: #2980b9;
+            display: none;
+            margin-top: 10px;
+        }
+        .vocab {
+            font-weight: bold;
+            color: #8e44ad;
+            background: #f4ecf7;
+            padding: 0 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-top">
+        <h2>Bài Tập Nghe Điền Khuyết</h2>
+        <div class="student-info">
+            <label for="student-name"><strong>Họ và tên:</strong></label>
+            <input type="text" id="student-name" placeholder="Nhập tên của bạn" required>
+        </div>
+    </div>
+
+    <!-- Đã sửa trình phát audio sang dạng iframe của Google Drive -->
+    <div class="audio-container">
+        <strong>Audio Bài Nghe:</strong>
+        <br>
+        <iframe src="https://drive.google.com/file/d/1T_OwpGHhfR-X_O6BcOsxs6Ry1JGh3L5G/preview" width="100%" height="80" allow="autoplay" style="margin-top:15px; border:none; border-radius: 8px;"></iframe>
+    </div>
+
+    <div id="quiz-content">
+        <div class="dialogue"><div class="dialogue-title">Dialogue 1: Morning Habits</div>
+        <p><span class="speaker">A:</span> Hey, do you still read newspapers in the morning?</p>
+        <p><span class="speaker">B:</span> <input type="text" class="cloze-input" data-ans="To be honest" id="q1" placeholder="(1)"> <span class="feedback" id="f1"></span>, I rarely touch <span class="vocab">print media</span> these days. <input type="text" class="cloze-input" data-ans="Actually" id="q2" placeholder="(2)"> <span class="feedback" id="f2"></span>, I prefer to scroll through my favorite <span class="vocab">social media platform</span> as soon as I wake up.</p>
+        <p><span class="speaker">A:</span> I see. <input type="text" class="cloze-input" data-ans="However" id="q3" placeholder="(3)"> <span class="feedback" id="f3"></span>, don't you think the news online can be a bit overwhelming?</p>
+        <p><span class="speaker">B:</span> <input type="text" class="cloze-input" data-ans="In fact" id="q4" placeholder="(4)"> <span class="feedback" id="f4"></span>, it is. <input type="text" class="cloze-input" data-ans="Nevertheless" id="q5" placeholder="(5)"> <span class="feedback" id="f5"></span>, it's the fastest way to get updates. My dad is different; he still waits for the morning <span class="vocab">TV <span class="vocab">broadcast</span></span> to hear the news. <input type="text" class="cloze-input" data-ans="Basically" id="q6" placeholder="(6)"> <span class="feedback" id="f6"></span>, he likes the traditional way of getting information.</p>
+        </div><div class="dialogue"><div class="dialogue-title">Dialogue 2: Weekend Entertainment</div>
+        <p><span class="speaker">A:</span> Are you going to watch that movie on the cinema channel tonight?</p>
+        <p><span class="speaker">B:</span> <input type="text" class="cloze-input" data-ans="Actually" id="q7" placeholder="(7)"> <span class="feedback" id="f7"></span>, I cancelled my cable TV. <input type="text" class="cloze-input" data-ans="Now" id="q8" placeholder="(8)"> <span class="feedback" id="f8"></span>, I mostly use a <span class="vocab">streaming service</span> like Netflix or Disney+.</p>
+        <p><span class="speaker">A:</span> <input type="text" class="cloze-input" data-ans="I mean" id="q9" placeholder="(9)"> <span class="feedback" id="f9"></span>, isn't it more expensive?</p>
+        <p><span class="speaker">B:</span> <input type="text" class="cloze-input" data-ans="Not really" id="q10" placeholder="(10)"> <span class="feedback" id="f10"></span>. <input type="text" class="cloze-input" data-ans="I mean" id="q11" placeholder="(11)"> <span class="feedback" id="f11"></span>, I can watch anything I want without waiting for a specific time to <span class="vocab">broadcast</span>. <input type="text" class="cloze-input" data-ans="Now thinking about it" id="q12" placeholder="(12)"> <span class="feedback" id="f12"></span>, there are also no annoying <span class="vocab">commercials</span> interrupting the movie, which is a huge plus for me.</p>
+        </div><div class="dialogue"><div class="dialogue-title">Dialogue 3: Shopping Influences</div>
+        <p><span class="speaker">A:</span> Wow, those sneakers look great! Where did you see them?</p>
+        <p><span class="speaker">B:</span> <input type="text" class="cloze-input" data-ans="Well" id="q13" placeholder="(13)"> <span class="feedback" id="f13"></span>, I saw a huge <span class="vocab">billboard</span> near the city center yesterday. <input type="text" class="cloze-input" data-ans="To be honest" id="q14" placeholder="(14)"> <span class="feedback" id="f14"></span>, it really grabbed my attention because the design was so colorful.</p>
+        <p><span class="speaker">A:</span> Did you buy them immediately?</p>
+        <p><span class="speaker">B:</span> <input type="text" class="cloze-input" data-ans="Not at first" id="q15" placeholder="(15)"> <span class="feedback" id="f15"></span>. <input type="text" class="cloze-input" data-ans="But then" id="q16" placeholder="(16)"> <span class="feedback" id="f16"></span>, I saw a famous <span class="vocab">influencer</span> <span class="vocab">promote</span> them on Instagram. She explained how comfortable they were, and she managed to <span class="vocab">persuade</span> me to check out the store. <input type="text" class="cloze-input" data-ans="In the end" id="q17" placeholder="(17)"> <span class="feedback" id="f17"></span>, I just couldn't resist!</p>
+        </div><div class="dialogue"><div class="dialogue-title">Part 2: IELTS Speaking Part 1 Style (2 Dialogues)</div>
+        </div><div class="dialogue"><div class="dialogue-title">Dialogue 4: Social Media Habits</div>
+        <p><span class="speaker">Examiner:</span> Do you use social media often?</p>
+        <p><span class="speaker">Candidate:</span> <input type="text" class="cloze-input" data-ans="Yes, definitely" id="q18" placeholder="(18)"> <span class="feedback" id="f18"></span>. <input type="text" class="cloze-input" data-ans="Most of the time" id="q19" placeholder="(19)"> <span class="feedback" id="f19"></span>, I spend about two hours a day on apps like Tik Tok. <input type="text" class="cloze-input" data-ans="For instance" id="q20" placeholder="(20)"> <span class="feedback" id="f20"></span>, I like to scroll through short videos to relax after studying. <input type="text" class="cloze-input" data-ans="Moreover" id="q21" placeholder="(21)"> <span class="feedback" id="f21"></span>, it's a great way to stay connected with friends. <input type="text" class="cloze-input" data-ans="However" id="q22" placeholder="(22)"> <span class="feedback" id="f22"></span>, I try not to let it influence my study time too much, so I usually set a timer.</p>
+        </div><div class="dialogue"><div class="dialogue-title">Dialogue 5: Advertisements in your country</div>
+        <p><span class="speaker">Examiner:</span> What kind of ads are popular in your country?</p>
+        <p><span class="speaker">Candidate:</span> <input type="text" class="cloze-input" data-ans="Well, in my view" id="q23" placeholder="(23)"> <span class="feedback" id="f23"></span>, we see many <span class="vocab">commercials</span> on TV, especially during dinner time. <input type="text" class="cloze-input" data-ans="At the same time" id="q24" placeholder="(24)"> <span class="feedback" id="f24"></span>, online advertising is becoming more common. <input type="text" class="cloze-input" data-ans="For example" id="q25" placeholder="(25)"> <span class="feedback" id="f25"></span>, companies now use <span class="vocab">mass media</span> to reach a large <span class="vocab">target audience</span>. <input type="text" class="cloze-input" data-ans="Also" id="q26" placeholder="(26)"> <span class="feedback" id="f26"></span>, you can see many posters and <span class="vocab">billboards</span> on the streets in big cities like Hanoi or Ho Chi Minh City.</p>
+        </div><div class="dialogue"><div class="dialogue-title">Part 3: IELTS Speaking Part 3 Style (3 Dialogues)</div>
+        </div><div class="dialogue"><div class="dialogue-title">Dialogue 6: The Evolution of Advertising</div>
+        <p><span class="speaker">A:</span> How has advertising changed compared to the past?</p>
+        <p><span class="speaker">B:</span> <input type="text" class="cloze-input" data-ans="As far as I can see" id="q27" placeholder="(27)"> <span class="feedback" id="f27"></span>, there has been a massive digital change. <input type="text" class="cloze-input" data-ans="In the past" id="q28" placeholder="(28)"> <span class="feedback" id="f28"></span>, companies relied on <span class="vocab">print media</span> and radio. <input type="text" class="cloze-input" data-ans="However I think" id="q29" placeholder="(29)"> <span class="feedback" id="f29"></span>, today they focus on digital <span class="vocab">commercials</span>. <input type="text" class="cloze-input" data-ans="This is because" id="q30" placeholder="(30)"> <span class="feedback" id="f30"></span> they can collect data to target the right audience more accurately. <input type="text" class="cloze-input" data-ans="Consequently" id="q31" placeholder="(31)"> <span class="feedback" id="f31"></span>, advertising has become much more effective and personal than it used to be.</p>
+        </div><div class="dialogue"><div class="dialogue-title">Dialogue 7: The Role of <span class="vocab">Influencers</span></div>
+        <p><span class="speaker">A:</span> Why do people trust <span class="vocab">influencers</span> more than traditional ads?</p>
+        <p><span class="speaker">B:</span> <input type="text" class="cloze-input" data-ans="I believe" id="q32" placeholder="(32)"> <span class="feedback" id="f32"></span> it's about the connection. <input type="text" class="cloze-input" data-ans="You see" id="q33" placeholder="(33)"> <span class="feedback" id="f33"></span>, an <span class="vocab">influencer</span> often acts like a friend and provides real <span class="vocab">feedback</span>. <input type="text" class="cloze-input" data-ans="On the other hand" id="q34" placeholder="(34)"> <span class="feedback" id="f34"></span>, traditional TV ads feel a bit fake sometimes. <input type="text" class="cloze-input" data-ans="As a result" id="q35" placeholder="(35)"> <span class="feedback" id="f35"></span>, when a popular person <span class="vocab">promotes</span> a product, people feel more confident to buy it. <input type="text" class="cloze-input" data-ans="In other words" id="q36" placeholder="(36)"> <span class="feedback" id="f36"></span>, they have the power to <span class="vocab">persuade</span> us through trust.</p>
+        </div><div class="dialogue"><div class="dialogue-title">Dialogue 8: Impact of Media on Society</div>
+        <p><span class="speaker">A:</span> Does the <span class="vocab">mass media</span> have a negative effect on teenagers?</p>
+        <p><span class="speaker">B:</span> <input type="text" class="cloze-input" data-ans="That's an interesting question" id="q37" placeholder="(37)"> <span class="feedback" id="f37"></span>. <input type="text" class="cloze-input" data-ans="On one hand" id="q38" placeholder="(38)"> <span class="feedback" id="f38"></span>, it provides a lot of useful information. <input type="text" class="cloze-input" data-ans="On the other hand" id="q39" placeholder="(39)"> <span class="feedback" id="f39"></span>, it can negatively influence their shopping habits. <input type="text" class="cloze-input" data-ans="Specifically" id="q40" placeholder="(40)"> <span class="feedback" id="f40"></span>, seeing luxury items all the time might make them feel unhappy with what they have. <input type="text" class="cloze-input" data-ans="Therefore" id="q41" placeholder="(41)"> <span class="feedback" id="f41"></span>, it is important for parents to help them understand how <span class="vocab">mass media</span> works.</p>
+        </div>
+    </div>
+
+    <div class="loading" id="loading-spinner">Đang xử lý...</div>
+    <button class="submit-btn" onclick="submitQuiz()" id="submitBtn">Nộp bài & Chấm điểm</button>
+
+    <div id="result-box">
+        <h3 id="score-text"></h3>
+        <p>Gửi link này cho giáo viên của bạn:</p>
+        <input type="text" class="share-link" id="share-url" readonly onclick="this.select()">
+    </div>
+</div>
+
+<script>
+    // Đã thay thế URL App Script mới
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyGvr0W6YXfMmz3MMw9xnvcQml7jvwiv-URxkvkumec9edjJZ6WuIhOWFjNJSkcMXae4w/exec';
+    const SITE_ID = 'EngListeningCloze1';
+
+    // Lấy link hiện tại kiểm tra xem có phải đang xem bài làm không
+    window.onload = function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const shortId = urlParams.get('id');
+        
+        if (shortId) {
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('loading-spinner').style.display = 'block';
+            document.getElementById('loading-spinner').innerText = "Đang tải bài làm...";
+            
+            fetch(`${SCRIPT_URL}?action=load&siteId=${SITE_ID}&shortId=${shortId}`)
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('loading-spinner').style.display = 'none';
+                    if (data.status === 'success') {
+                        fillDataAndGrade(data.data);
+                    } else {
+                        alert("Không thể tải bài làm: " + data.message);
+                    }
+                })
+                .catch(err => {
+                    document.getElementById('loading-spinner').style.display = 'none';
+                    alert("Lỗi kết nối.");
+                });
+        }
+    };
+
+    function submitQuiz() {
+        const nameInput = document.getElementById('student-name').value.trim();
+        if (!nameInput) {
+            alert("Vui lòng điền Họ và tên trước khi nộp bài!");
+            document.getElementById('student-name').focus();
+            return;
+        }
+
+        const inputs = document.querySelectorAll('.cloze-input');
+        let dataObj = { "Name": nameInput };
+        let score = 0;
+
+        inputs.forEach(input => {
+            const userVal = input.value.trim();
+            const correctAns = input.getAttribute('data-ans');
+            const id = input.id.replace('q', '');
+            
+            dataObj[id] = userVal;
+            
+            if (userVal.toLowerCase() === correctAns.toLowerCase()) {
+                score++;
+                input.classList.add('correct');
+                document.getElementById('f'+id).innerHTML = '✓';
+                document.getElementById('f'+id).className = 'feedback correct-icon';
+            } else {
+                input.classList.add('incorrect');
+                document.getElementById('f'+id).innerHTML = '✗ (' + correctAns + ')';
+                document.getElementById('f'+id).className = 'feedback incorrect-icon';
+            }
+            input.disabled = true;
+        });
+
+        document.getElementById('student-name').disabled = true;
+        dataObj["Score"] = `${score}/${inputs.length}`;
+
+        document.getElementById('submitBtn').style.display = 'none';
+        const spinner = document.getElementById('loading-spinner');
+        spinner.style.display = 'block';
+        spinner.innerText = "Đang lưu bài và tạo link...";
+
+        fetch(SCRIPT_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+                action: 'save',
+                siteId: SITE_ID,
+                data: dataObj
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            spinner.style.display = 'none';
+            if (data.status === 'success') {
+                const resultBox = document.getElementById('result-box');
+                resultBox.style.display = 'block';
+                document.getElementById('score-text').innerText = `Điểm của bạn: ${score} / ${inputs.length}`;
+                
+                const shareUrl = window.location.origin + window.location.pathname + '?id=' + data.shortId;
+                document.getElementById('share-url').value = shareUrl;
+            } else {
+                alert("Lỗi lưu bài: " + data.message);
+                document.getElementById('submitBtn').style.display = 'block';
+            }
+        })
+        .catch(err => {
+            spinner.style.display = 'none';
+            alert("Lỗi kết nối khi nộp bài.");
+            document.getElementById('submitBtn').style.display = 'block';
+        });
+    }
+
+    function fillDataAndGrade(data) {
+        document.getElementById('student-name').value = data["Name"] || "Không rõ";
+        document.getElementById('student-name').disabled = true;
+
+        const inputs = document.querySelectorAll('.cloze-input');
+        let score = 0;
+
+        inputs.forEach(input => {
+            const id = input.id.replace('q', '');
+            const userVal = data[id] || "";
+            input.value = userVal;
+            input.disabled = true;
+
+            const correctAns = input.getAttribute('data-ans');
+            if (userVal.toLowerCase() === correctAns.toLowerCase()) {
+                score++;
+                input.classList.add('correct');
+                document.getElementById('f'+id).innerHTML = '✓';
+                document.getElementById('f'+id).className = 'feedback correct-icon';
+            } else {
+                input.classList.add('incorrect');
+                document.getElementById('f'+id).innerHTML = '✗ (' + correctAns + ')';
+                document.getElementById('f'+id).className = 'feedback incorrect-icon';
+            }
+        });
+
+        const resultBox = document.getElementById('result-box');
+        resultBox.style.display = 'block';
+        document.getElementById('score-text').innerText = `Điểm bài làm: ${score} / ${inputs.length}`;
+        document.querySelector('#result-box p').style.display = 'none';
+        document.getElementById('share-url').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
